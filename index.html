@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mohamed Rimas | Graphic Designer Portfolio</title>
+  <meta name="description" content="Mohamed Rimas: graphic designer in Doha, Qatar. Branding, logo design, social media design, motion graphics and event creative direction.">
+  <meta property="og:title" content="Mohamed Rimas | Graphic Designer Portfolio">
+  <meta property="og:description" content="Branding, logos, social media design, motion graphics and event creative direction.">
+  <meta property="og:image" content="assets/img/work/vivid-poster.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Mr+Dafoe&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__box sel">
+    <span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>
+    <span class="loader__num" id="loaderNum">0</span>
+  </div>
+  <p class="loader__txt">Loading creativity…</p>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<!-- custom cursor (desktop only) -->
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor__label" id="cursorLabel"></span></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <!-- signature logo: a pen writes the name on load and again on hover -->
+  <a href="#top" class="nav__logo" id="navLogo" aria-label="Mohamed Rimas, back to top">
+    <span class="nav__sig script">Mohamed Rimas</span><i class="nav__pen" aria-hidden="true"></i>
+  </a>
+  <nav class="nav__links" id="navLinks" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#logos">Logo Folio</a>
+    <a href="#branding">Branding</a>
+    <a href="#cv-design">CV Design</a>
+    <a href="#photography">Photography</a>
+    <a href="#social">Social Media</a>
+    <a href="#event">Event</a>
+    <a href="#contact" class="nav__cta">Hire me</a>
+  </nav>
+  <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO (3D) ============ -->
+<section class="hero" id="hero">
+  <div class="hero__spot" id="spot" aria-hidden="true"></div>
+  <p class="hero__tag">Graphic Design <i>·</i> Motion <i>·</i> Video</p>
+
+  <!-- PORTFOLIO: a Photoshop cursor selects the word and Free-Transforms it:
+       drags the top handle to make it taller, the corner to scale it up and down.
+       Timeline lives in script.js -->
+  <div class="hero__word" id="pword" aria-hidden="true">
+    <div class="pw__text">
+      <!-- the word opens a gap where he stands, so every letter stays readable -->
+      <span class="pw__half pw__top">PORT<b class="pw__gap"></b>FOLIO</span>
+      <span class="pw__half pw__bot">PORT<b class="pw__gap"></b>FOLIO</span>
+    </div>
+    <div class="pw__box">
+      <svg class="pw__bolt" width="100%" height="100%">
+        <defs>
+          <filter id="zap" x="-10%" y="-30%" width="120%" height="160%">
+            <feTurbulence id="zapT" type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="2" seed="2"/>
+            <feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+        <rect class="pw__glow" x="0" y="0" width="100%" height="100%"/>
+        <rect class="pw__arc" x="0" y="0" width="100%" height="100%" filter="url(#zap)"/>
+        <rect class="pw__ants" x="0" y="0" width="100%" height="100%"/>
+      </svg>
+      <!-- the 8 Free Transform handles + centre point -->
+      <span class="h tl"></span><span class="h tm"></span><span class="h tr"></span>
+      <span class="h ml"></span><span class="h mr"></span>
+      <span class="h bl"></span><span class="h bm"></span><span class="h br"></span>
+      <i class="pw__pivot"></i>
+    </div>
+    <div class="pw__cursor">
+      <!-- Photoshop move tool -->
+      <svg class="ic-move" viewBox="0 0 32 32" width="30" height="30"><path d="M5 3l0 21 5.5-5 3.8 8.6 3.6-1.6-3.8-8.4 7.4-.4z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 18v10M19 23h10M24 18l-1.6 1.8M24 18l1.6 1.8M24 28l-1.6-1.8M24 28l1.6-1.8M19 23l1.8-1.6M19 23l1.8 1.6M29 23l-1.8-1.6M29 23l-1.8 1.6" stroke="#fff" stroke-width="1.4" fill="none"/></svg>
+      <!-- resize cursors shown on the handles: vertical and diagonal -->
+      <svg class="ic-ns" viewBox="0 0 32 32" width="30" height="30"><path d="M16 3l6 7h-4v12h4l-6 7-6-7h4V10h-4z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <svg class="ic-diag" viewBox="0 0 32 32" width="30" height="30"><path d="M16 3l6 7h-4v12h4l-6 7-6-7h4V10h-4z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" transform="rotate(-45 16 16)"/></svg>
+      <span class="pw__tip">Move Tool</span>
+    </div>
+  </div>
+  <h1 class="sr-only">Mohamed Rimas, Graphic Designer Portfolio</h1>
+
+  <!-- Three.js canvas lives here -->
+  <div class="hero__stage" id="stage">
+    <img class="hero__fallback" id="heroFallback" src="assets/img/views/v-front.webp" alt="Mohamed Rimas standing, black jacket, white t-shirt and jeans">
+  </div>
+
+  <div class="hero__prompt" aria-hidden="true">
+    <span class="hero__prompt-txt" id="typeTarget"></span>
+    <span class="hero__prompt-btns"><b>Cancel</b><b class="go">Generate</b></span>
+  </div>
+
+  <p class="hero__hint"><span class="hero__hint-ic">↻</span> Move your cursor, or drag to spin me 360°</p>
+  <a href="#about" class="hero__scroll" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Branding ✦ Logo Design ✦ Social Media Design ✦ Motion Graphics ✦ Event Production ✦ Creative Direction ✦ Print Media ✦ </span>
+    <span>Branding ✦ Logo Design ✦ Social Media Design ✦ Motion Graphics ✦ Event Production ✦ Creative Direction ✦ Print Media ✦ </span>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="about section" id="about">
+  <!-- vintage TV stack: head sways, stat screens count up, the other screens glitch -->
+  <div class="tv reveal" id="tv">
+    <img class="tv__base" src="assets/img/work/tv-base.webp" alt="Rimas sitting on a stack of vintage TVs showing his work and stats" loading="lazy">
+    <img class="tv__head" src="assets/img/work/tv-head.webp" alt="" loading="lazy">
+    <div class="tv__scr tv__stat" style="--l:39.07;--t:38;--w:14.81;--h:9.3"><b data-count="100">0</b><i>+</i><small>Projects</small></div>
+    <div class="tv__scr tv__stat" style="--l:16.11;--t:48.1;--w:13.15;--h:12.2"><b data-count="50">0</b><i>+</i><small>Clients</small></div>
+    <div class="tv__scr tv__stat" style="--l:66.3;--t:48.1;--w:11.48;--h:11.6"><b data-count="7">0</b><small>Years<br>experience</small></div>
+    <span class="tv__scr tv__glitch" style="--l:11.67;--t:63.9;--w:14.26;--h:11.2;--d:0s"></span>
+    <span class="tv__scr tv__glitch" style="--l:37.41;--t:69.7;--w:17.59;--h:12.6;--d:1.3s"></span>
+    <span class="tv__scr tv__glitch" style="--l:67.78;--t:63.9;--w:15.19;--h:10.5;--d:2.1s"></span>
+    <span class="tv__scr tv__glitch" style="--l:9.26;--t:78.5;--w:15.37;--h:9.5;--d:.7s"></span>
+    <span class="tv__scr tv__glitch" style="--l:66.3;--t:78.5;--w:17.04;--h:9.5;--d:2.8s"></span>
+    <span class="tv__scr tv__glitch" style="--l:38.89;--t:53.1;--w:16.67;--h:10;--d:1.9s"></span>
+  </div>
+  <div class="about__body">
+    <p class="label sel-label">About me</p>
+    <h2 class="hi reveal" aria-label="Hi!">
+      <span class="hi__bubble">
+        <span class="hi__l" style="--i:0">H</span><span class="hi__l" style="--i:1">I</span><span class="hi__l hi__ex" style="--i:2">!</span>
+      </span>
+      <span class="hi__wave" aria-hidden="true">👋</span>
+    </h2>
+    <p class="about__name reveal"><span class="script">This is Mohamed Rimas</span><i class="about__pen" aria-hidden="true"></i></p>
+    <p class="about__role reveal"><span id="roleType"></span></p>
+    <p class="about__text reveal">I am a passionate <strong>Graphic Designer</strong> with a strong foundation in branding, social media design and print media. I specialize in creating clean, modern and impactful visual solutions that help businesses communicate clearly and effectively.</p>
+    <p class="about__text reveal">With a solid understanding of design principles, typography and colour theory, I deliver high-quality designs that align with brand identity and marketing goals. I am currently based in <strong>Doha, Qatar</strong> and open to <strong>full-time or freelance</strong> opportunities.</p>
+
+    <div class="stats reveal">
+      <div class="stat"><b data-count="100">0</b><span>+</span><small>Projects</small></div>
+      <div class="stat"><b data-count="50">0</b><span>+</span><small>Clients</small></div>
+      <div class="stat"><b data-count="7">0</b><span></span><small>Years experience</small></div>
+    </div>
+
+    <div class="tools reveal" aria-label="Software">
+      <span class="tool ps" title="Photoshop">Ps</span>
+      <span class="tool ai" title="Illustrator">Ai</span>
+      <span class="tool pr" title="Premiere Pro">Pr</span>
+      <span class="tool ae" title="After Effects">Ae</span>
+      <span class="tool lr" title="Lightroom">Lr</span>
+      <span class="tool pc" title="Procreate"><img src="assets/img/procreate.webp" alt=""></span>
+      <span class="tool cap" title="CapCut"><img src="assets/img/capcut.svg" alt=""></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTENTS (interactive index with hover preview) ============ -->
+<section class="contents section" id="contents">
+  <h2 class="contents__title"><span class="script y">Table of</span> CONTENTS</h2>
+  <ol class="toc">
+    <li><a href="#logos" data-img="assets/img/work/logo-roasted.webp"><em>01</em><span>Logo</span><i class="script">Folio</i></a></li>
+    <li><a href="#branding" data-img="assets/img/work/albrost-store.webp"><em>02</em><span>Branding</span><i class="script">Design</i></a></li>
+    <li><a href="#cv-design" data-img="assets/img/cv/zineb-cv-thumb.webp"><em>03</em><span>CV Design</span><i class="script">&amp; Cover letters</i></a></li>
+    <li><a href="#photography" data-img="assets/img/case/photo/srilanka-3.webp"><em>04</em><span>Photography</span><i class="script">Through my lens</i></a></li>
+    <li><a href="#social" data-img="assets/img/work/roots-3.webp"><em>05</em><span>Social Media</span><i class="script">Design</i></a></li>
+    <li><a href="#event" data-img="assets/img/work/vivid-poster.webp"><em>06</em><span>Event Production &amp;</span><i class="script">Creative Direction</i></a></li>
+  </ol>
+  <div class="toc__preview" id="tocPreview" aria-hidden="true"><img alt=""></div>
+</section>
+
+<!-- ============ 01 LOGO FOLIO ============ -->
+<section class="logos section" id="logos">
+  <header class="chapter">
+    <span class="chapter__no">01</span>
+    <h2 class="chapter__title sel"><span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>LOGO <span class="script y">Folio</span></h2>
+  </header>
+  <p class="logos__hint reveal">✦ Logos marked <b>Case study ↗</b> open the full brand story: palette, type, mockups and posters.</p>
+  <div class="logo-grid">
+    <figure class="tilt reveal has-case" data-case="besmart" tabindex="0" role="button" aria-label="Open the Be Smart Gym case study"><img src="assets/img/work/logo-besmart.webp" alt="Be Smart Gym logo" loading="lazy"><figcaption>Be Smart Gym</figcaption><span class="case-tag">Case study ↗</span></figure>
+    <figure class="tilt reveal"><img src="assets/img/work/logo-goldbiryani.webp" alt="Gold Biryani logo" loading="lazy"><figcaption>Gold Biryani</figcaption></figure>
+    <figure class="tilt reveal"><img src="assets/img/work/logo-upbright.webp" alt="Upbright logo" loading="lazy"><figcaption>Upbright</figcaption></figure>
+    <figure class="tilt reveal has-case" data-case="roasted" tabindex="0" role="button" aria-label="Open the Roasted N Broasted case study"><img src="assets/img/work/logo-roasted.webp" alt="Roasted N Broasted restaurant logo" loading="lazy"><figcaption>Roasted N Broasted</figcaption><span class="case-tag">Case study ↗</span></figure>
+    <figure class="tilt reveal"><img src="assets/img/work/logo-creativelab.webp" alt="Creative Lab logo" loading="lazy"><figcaption>Creative Lab</figcaption></figure>
+    <figure class="tilt reveal has-case" data-case="concept" tabindex="0" role="button" aria-label="Open The Concept Store case study"><img src="assets/img/work/logo-concept.webp" alt="The Concept Store logo" loading="lazy"><figcaption>The Concept Store</figcaption><span class="case-tag">Case study ↗</span></figure>
+    <figure class="tilt reveal has-case" data-case="albrost" tabindex="0" role="button" aria-label="Open the Al Brost case study"><img src="assets/img/work/logo-albrost-white.webp" alt="Al Brost logo, red and white" loading="lazy"><figcaption>Al Brost · Red &amp; White</figcaption><span class="case-tag">Case study ↗</span></figure>
+    <figure class="tilt reveal has-case" data-case="albrost" tabindex="0" role="button" aria-label="Open the Al Brost case study"><img src="assets/img/work/logo-albrost-yellow.webp" alt="Al Brost logo, red and yellow" loading="lazy"><figcaption>Al Brost · Red &amp; Yellow</figcaption><span class="case-tag">Case study ↗</span></figure>
+    <figure class="tilt reveal"><img src="assets/img/work/logo-muhaak.webp" alt="Muhaak Trading and Services logo" loading="lazy"><figcaption>Muhaak Trading</figcaption></figure>
+    <figure class="tilt reveal"><img src="assets/img/work/logo-karar.webp" alt="Karar Arabic calligraphy tower logo" loading="lazy"><figcaption>Karar</figcaption></figure>
+    <figure class="tilt reveal has-case" data-case="roots" tabindex="0" role="button" aria-label="Open the Roots case study"><img src="assets/img/case/roots/logo.webp" alt="Roots organic cold beverage logo" loading="lazy" class="logo-fit"><figcaption>Roots</figcaption><span class="case-tag">Case study ↗</span></figure>
+    <figure class="tilt reveal"><img src="assets/img/work/logo-vivid.webp" alt="Vivid Vision 2025 silver logo on green" loading="lazy"><figcaption>Vivid Vision 2025</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ 02 BRANDING ============ -->
+<section class="branding section" id="branding">
+  <header class="chapter">
+    <span class="chapter__no">02</span>
+    <h2 class="chapter__title sel"><span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>BRANDING <span class="script y">Design</span></h2>
+  </header>
+
+  <!-- Al Brost: one colourway switch drives the logo, cap and box at once -->
+  <div class="brand" id="albrost" data-way="white">
+    <div class="brand__info reveal">
+      <p class="label">Brand identity · Restaurant</p>
+      <h3 class="brand__name brand__name--fx" aria-label="AL BROST">AL BROST</h3>
+      <p>Full identity for a broasted-chicken and fast-food restaurant: a flaming rooster mark, storefront signage, staff caps, burger boxes and a 2027 promotional wall calendar. Fire red and golden yellow make the brand feel hot, fast and hungry, and stand out from across the street.</p>
+
+      <p class="label" style="margin-top:28px">Colourway <small>(try it: the logo, cap and box change together)</small></p>
+      <div class="way" role="group" aria-label="Logo colourway">
+        <button class="way__btn on" data-way="white"><i style="--a:#DB0007;--b:#fff"></i>Red &amp; White</button>
+        <button class="way__btn" data-way="yellow"><i style="--a:#DB0007;--b:#FFBC0D"></i>Red &amp; Yellow</button>
+      </div>
+
+      <p class="label" style="margin-top:28px">Colour palette <small>(follows the colourway · click to copy)</small></p>
+      <div class="swatches two">
+        <button class="swatch" style="--c:#DB0007" data-hex="#DB0007"><span>#DB0007<br><small>Fire Red</small></span></button>
+        <!-- second colour: white for Red & White, yellow for Red & Yellow (set in script.js) -->
+        <button class="swatch light" id="way2" style="--c:#FFFFFF" data-hex="#FFFFFF"><span>#FFFFFF<br><small>Pure White</small></span></button>
+      </div>
+      <button class="case-btn" data-case="albrost">Open the full Al Brost case study <span>↗</span></button>
+    </div>
+
+    <div class="brand__grid">
+      <!-- logo flip card: front = red & white, back = red & yellow -->
+      <div class="flip b-board reveal" aria-label="Al Brost logo">
+        <div class="flip__in">
+          <img class="flip__face" src="assets/img/work/albrost-logo-white.webp" alt="Al Brost logo, red and white" loading="lazy">
+          <img class="flip__face flip__back" src="assets/img/work/albrost-logo-yellow.webp" alt="Al Brost logo, red and yellow" loading="lazy">
+        </div>
+      </div>
+      <div class="swap reveal">
+        <img class="zoomable" src="assets/img/work/albrost-cap-2.webp" alt="Staff cap and apron with the red and white Al Brost logo" loading="lazy">
+        <img class="zoomable alt" src="assets/img/work/albrost-cap.webp" alt="Staff cap and apron with the red and yellow Al Brost logo" loading="lazy">
+      </div>
+      <div class="swap reveal">
+        <img class="zoomable" src="assets/img/work/albrost-box-2.webp" alt="Al Brost burger boxes with white logo" loading="lazy">
+        <img class="zoomable alt" src="assets/img/work/albrost-box.webp" alt="Al Brost burger boxes with yellow logo" loading="lazy">
+      </div>
+      <img class="zoomable reveal wide" src="assets/img/work/albrost-store.webp" alt="Al Brost restaurant storefront at dusk with yellow signage" loading="lazy">
+      <img class="zoomable reveal wide" src="assets/img/work/albrost-board.webp" alt="Al Brost logo system on orange, black, maroon, red and white" loading="lazy">
+    </div>
+  </div>
+
+  <!-- 2027 wall calendar: pages flip up like a real calendar -->
+  <div class="cal-wrap">
+    <div class="cal__text reveal">
+      <p class="label">Print design · 2027</p>
+      <h3 class="brand__name">2027 Wall <span class="script y">Calendar</span></h3>
+      <p>A four-page promotional calendar for Al Brost: each page pairs three months with a hero dish (broasted chicken, burger, shawarma and fried rice), shot in dramatic fire-and-smoke styling, with the order hotline always in view.</p>
+      <div class="cal__ctrl">
+        <button class="cal__btn" id="calPrev" aria-label="Previous page">←</button>
+        <span id="calLabel">Jan to Mar</span>
+        <button class="cal__btn" id="calNext" aria-label="Next page">→</button>
+      </div>
+      <p class="hint-sm">Click the calendar to flip the page.</p>
+    </div>
+    <div class="cal reveal" id="cal" role="button" tabindex="0" aria-label="Flip calendar page">
+      <span class="cal__hook"></span><span class="cal__rings"></span>
+      <div class="cal__leaf" data-label="Jan to Mar"><img class="cal__page" src="assets/img/work/albrost-cal-1.webp" alt="Al Brost 2027 calendar, January to March, broasted chicken"><span class="cal__back"></span><span class="cal__shade"></span></div>
+      <div class="cal__leaf" data-label="Apr to Jun"><img class="cal__page" src="assets/img/work/albrost-cal-2.webp" alt="Al Brost 2027 calendar, April to June, burger" loading="lazy"><span class="cal__back"></span><span class="cal__shade"></span></div>
+      <div class="cal__leaf" data-label="Jul to Sep"><img class="cal__page" src="assets/img/work/albrost-cal-3.webp" alt="Al Brost 2027 calendar, July to September, shawarma" loading="lazy"><span class="cal__back"></span><span class="cal__shade"></span></div>
+      <div class="cal__leaf" data-label="Oct to Dec"><img class="cal__page" src="assets/img/work/albrost-cal-4.webp" alt="Al Brost 2027 calendar, October to December, fried rice" loading="lazy"><span class="cal__back"></span><span class="cal__shade"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 CV DESIGN ============ -->
+<section class="cvd section" id="cv-design">
+  <header class="chapter">
+    <span class="chapter__no">03</span>
+    <h2 class="chapter__title sel"><span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>CV DESIGN <span class="script y">&amp; Cover letters</span></h2>
+  </header>
+
+  <div class="cvd__intro">
+    <p class="cvd__lead reveal">For the last <b>2 years</b> I have been writing and designing CVs and cover letters for job seekers in <b>Qatar</b>. Chefs, accountants, sales directors, receptionists, trainers: <b>70+ clients</b> so far. I turn a long story into one clear page a recruiter can read in seconds, with ATS-friendly wording and a clean, modern layout.</p>
+    <ul class="cvd__stats reveal">
+      <li><b data-count="2">0</b><span>+ years</span><small>writing CVs in Qatar</small></li>
+      <li><b data-count="70">0</b><span>+ clients</span><small>across 10+ industries</small></li>
+      <li><b>CV</b><span>+ CL</span><small>matching cover letters</small></li>
+    </ul>
+  </div>
+
+  <ol class="cvd__steps reveal">
+    <li><em>01</em><h4>Talk</h4><p>We chat about your experience and the job you want.</p></li>
+    <li><em>02</em><h4>Write</h4><p>Clear, ATS-friendly wording with real results, not filler.</p></li>
+    <li><em>03</em><h4>Design</h4><p>A clean layout that matches your field and is easy to scan.</p></li>
+    <li><em>04</em><h4>Deliver</h4><p>Print-ready PDF plus a cover letter in the same style.</p></li>
+  </ol>
+
+  <div class="cvd__studio">
+    <h3 class="cvd__h reveal"><span class="script y">The</span> Career Makeover Files</h3>
+    <p class="cvd__hint reveal">Pick a client file to see their profile, then explore the full CV and cover letter. <small>Contact details are blurred to protect each client's privacy.</small></p>
+    <div class="cvd__files" id="cvFiles"></div>
+  </div>
+
+  <div class="cvd__reviews" id="cvReviews" hidden>
+    <h3 class="cvd__h reveal"><span class="script y">Kind</span> words</h3>
+    <div class="cvd__rv" id="cvReviewList"></div>
+  </div>
+</section>
+
+<!-- ============ 04 PHOTOGRAPHY ============ -->
+<section class="photo section" id="photography">
+  <header class="chapter">
+    <span class="chapter__no">04</span>
+    <h2 class="chapter__title sel"><span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>PHOTOGRAPHY <span class="script y">Through my lens</span></h2>
+  </header>
+  <p class="photo__lead reveal">Two places that shaped my eye: the green hills and old railways of <b>Sri Lanka</b>, and the golden light of <b>Qatar</b>. Pick a destination.</p>
+
+  <!-- film strip: every shot rolls past like a negative on a light table -->
+  <div class="film reveal" aria-label="All photographs" data-gal>
+    <div class="film__track" id="filmTrack"></div>
+  </div>
+
+  <!-- destination cards (the map art is drawn in script.js) -->
+  <div class="dest">
+    <button class="dest__card dest--lk reveal" data-trip="lk" aria-expanded="false" aria-controls="trip-lk"><span class="vf" aria-hidden="true"><i class="vf__c tl"></i><i class="vf__c tr"></i><i class="vf__c bl"></i><i class="vf__c br"></i><i class="vf__af"></i><b class="vf__hud">● AF &nbsp; f/2.8 &nbsp; 1/250 &nbsp; ISO 100</b></span>
+      <svg class="dest__map" viewBox="0 0 240 420" aria-hidden="true"><path class="lk-shape"/></svg>
+      <span class="dest__stack"><img src="assets/img/case/photo/srilanka-3.webp" alt=""><img src="assets/img/case/photo/srilanka-7.webp" alt=""><img src="assets/img/case/photo/srilanka-1.webp" alt=""></span>
+      <span class="dest__txt"><em>8 photos · Colombo · Nuwara Eliya · Ella</em><b>SRI LANKA</b><i class="script">the pearl of the Indian Ocean</i><span class="dest__go">Open the journey ↓</span></span>
+    </button>
+    <button class="dest__card dest--qa reveal" data-trip="qa" aria-expanded="false" aria-controls="trip-qa"><span class="vf" aria-hidden="true"><i class="vf__c tl"></i><i class="vf__c tr"></i><i class="vf__c bl"></i><i class="vf__c br"></i><i class="vf__af"></i><b class="vf__hud">● AF &nbsp; f/2.8 &nbsp; 1/250 &nbsp; ISO 100</b></span>
+      <span class="dest__serr" aria-hidden="true"></span>
+      <svg class="dest__map qa" viewBox="0 0 240 420" aria-hidden="true"><path class="qa-shape"/></svg>
+      <span class="dest__stack"><img src="assets/img/case/photo/qatar-4.webp" alt=""><img src="assets/img/case/photo/qatar-3.webp" alt=""><img src="assets/img/case/photo/qatar-1.webp" alt=""></span>
+      <span class="dest__txt"><em>4 photos · Doha</em><b>QATAR</b><i class="script">golden hours &amp; city lights</i><span class="dest__go">Open the journey ↓</span></span>
+    </button>
+  </div>
+
+  <!-- Sri Lanka: the island draws itself, the hill-country train runs, photos fly out of the pins -->
+  <div class="trip trip--lk" id="trip-lk" hidden>
+    <div class="trip__map">
+      <svg viewBox="0 0 240 420" class="lk-map" role="img" aria-label="Map of Sri Lanka with Colombo, Nuwara Eliya and Ella marked">
+        <defs><pattern id="lkDots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="rgba(255,190,41,.25)"/></pattern></defs>
+        <path class="lk-shape lk-fill" fill="url(#lkDots)"/>
+        <path class="lk-shape lk-line"/>
+        <path class="lk-route"/>
+        <circle class="lk-train" r="4.5"/>
+        <g class="lk-pins"></g>
+      </svg>
+      <p class="trip__legend"><i></i> The hill-country train line: Colombo → Kandy → Nuwara Eliya → Ella</p>
+    </div>
+    <div class="trip__photos" data-gal></div>
+  </div>
+
+  <!-- Qatar: maroon and white, the serrated flag edge, arches rising from the dunes -->
+  <div class="trip trip--qa" id="trip-qa" hidden>
+    <span class="qa__serr" aria-hidden="true"></span>
+    <p class="qa__ar" aria-hidden="true">قطر</p>
+    <div class="qa__sun" aria-hidden="true"></div>
+    <div class="qa__head">
+      <svg viewBox="0 0 240 420" class="qa-map" role="img" aria-label="Map of Qatar with Doha marked"><path class="qa-shape qa-line"/><g class="qa-pins"></g></svg>
+      <div><p class="label">Doha · Qatar</p><h3>Golden hours <span class="script">&amp; city lights</span></h3><p>Where I live and work now: sunsets over the promenade, lights on the canals and the spiral minaret at night.</p></div>
+    </div>
+    <div class="qa__arches" data-gal></div>
+    <svg class="qa__dunes" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 C 200 20 340 110 560 60 S 900 10 1200 70 V120 H0z" fill="rgba(255,214,150,.16)"/><path d="M0 100 C 260 60 420 120 700 90 S 1000 60 1200 95 V120 H0z" fill="rgba(255,214,150,.24)"/></svg>
+  </div>
+</section>
+
+<!-- ============ 05 SOCIAL MEDIA ============ -->
+<section class="social section" id="social">
+  <header class="chapter">
+    <span class="chapter__no">05</span>
+    <h2 class="chapter__title sel"><span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>SOCIAL MEDIA <span class="script y">Design</span></h2>
+  </header>
+
+  <!-- carousel design: two categories, each a self-playing Instagram carousel -->
+  <div class="sub">
+    <h3 class="sub__title">Carousel Design <small>The Concept Store · swipe, drag or use the arrows</small></h3>
+    <div class="carousels">
+      <article class="cara reveal" data-auto="3200">
+        <header class="cara__head"><img class="cara__av" src="assets/img/work/agc-avatar.webp" alt="The Concept Store logo"><div><b>agc.lk <svg class="tick" viewBox="0 0 24 24" aria-label="Verified"><path fill="#0095f6" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.8 12.3l2.8 2.8 5.6-5.8"/></svg></b><small>The Concept Store · Sofa &amp; Chairs</small></div><em class="cara__tag">Sofa</em></header>
+        <div class="cara__view">
+          <div class="cara__track">
+            <img class="zoomable" src="assets/img/work/concept-2.webp" alt="Classic Cushion Cozy Tub Chair sale post" draggable="false">
+            <img class="zoomable" src="assets/img/work/concept-3.webp" alt="Heritage Ivory Mid-Century Chair sale post" draggable="false">
+            <img class="zoomable" src="assets/img/work/concept-4.webp" alt="Vintage Accent Arm Chair sale post" draggable="false">
+            <img class="zoomable" src="assets/img/work/concept-1.webp" alt="Button Tufted Armchair sale post" draggable="false">
+          </div>
+          <button class="cara__arr prev" aria-label="Previous slide">‹</button>
+          <button class="cara__arr next" aria-label="Next slide">›</button>
+          <span class="cara__count">1/4</span>
+        </div>
+        <footer class="cara__foot"><span>♡ 💬 ➤</span><span class="cara__dots"></span><span>🔖</span></footer>
+      </article>
+      <article class="cara reveal" data-auto="3600">
+        <header class="cara__head"><img class="cara__av" src="assets/img/work/agc-avatar.webp" alt="The Concept Store logo"><div><b>agc.lk <svg class="tick" viewBox="0 0 24 24" aria-label="Verified"><path fill="#0095f6" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.8 12.3l2.8 2.8 5.6-5.8"/></svg></b><small>The Concept Store · Artificial Plants</small></div><em class="cara__tag green">Artificial Plant</em></header>
+        <div class="cara__view">
+          <div class="cara__track">
+            <img class="zoomable" src="assets/img/work/plant-1.webp" alt="Elegant green artificial plant post" draggable="false">
+            <img class="zoomable" src="assets/img/work/plant-2.webp" alt="White elegant wavy pot post" draggable="false">
+            <img class="zoomable" src="assets/img/work/plant-3.webp" alt="Artificial green leafy plant post" draggable="false">
+            <img class="zoomable" src="assets/img/work/plant-4.webp" alt="Modern lavender artificial plant post" draggable="false">
+          </div>
+          <button class="cara__arr prev" aria-label="Previous slide">‹</button>
+          <button class="cara__arr next" aria-label="Next slide">›</button>
+          <span class="cara__count">1/4</span>
+        </div>
+        <footer class="cara__foot"><span>♡ 💬 ➤</span><span class="cara__dots"></span><span>🔖</span></footer>
+      </article>
+      <article class="cara reveal" data-auto="3400">
+        <header class="cara__head"><img class="cara__av" src="assets/img/work/agc-avatar.webp" alt="The Concept Store logo"><div><b>agc.lk <svg class="tick" viewBox="0 0 24 24" aria-label="Verified"><path fill="#0095f6" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.8 12.3l2.8 2.8 5.6-5.8"/></svg></b><small>The Concept Store · Aluminium</small></div><em class="cara__tag orange">Aluminium</em></header>
+        <div class="cara__view">
+          <div class="cara__track">
+            <img class="zoomable" src="assets/img/case/concept/alu-1.webp" alt="Upgrade your space with aluminium doors and windows, dark post" draggable="false">
+            <img class="zoomable" src="assets/img/case/concept/alu-2.webp" alt="Aluminium doors and windows, second design" draggable="false">
+            <img class="zoomable" src="assets/img/case/concept/alu-3.webp" alt="Aluminium doors and windows, red and white post" draggable="false">
+          </div>
+          <button class="cara__arr prev" aria-label="Previous slide">‹</button>
+          <button class="cara__arr next" aria-label="Next slide">›</button>
+          <span class="cara__count">1/3</span>
+        </div>
+        <footer class="cara__foot"><span>♡ 💬 ➤</span><span class="cara__dots"></span><span>🔖</span></footer>
+      </article>
+      <article class="cara reveal" data-auto="3800">
+        <header class="cara__head"><img class="cara__av" src="assets/img/work/agc-avatar.webp" alt="The Concept Store logo"><div><b>agc.lk <svg class="tick" viewBox="0 0 24 24" aria-label="Verified"><path fill="#0095f6" d="M12 1.5l2.6 1.9 3.2-.2 1 3.1 2.7 1.8-.9 3.1.9 3.1-2.7 1.8-1 3.1-3.2-.2L12 22.5l-2.6-1.9-3.2.2-1-3.1-2.7-1.8.9-3.1-.9-3.1 2.7-1.8 1-3.1 3.2.2z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.8 12.3l2.8 2.8 5.6-5.8"/></svg></b><small>The Concept Store · Bathroom</small></div><em class="cara__tag teal">Shower Cubicle</em></header>
+        <div class="cara__view">
+          <div class="cara__track">
+            <img class="zoomable" src="assets/img/case/concept/shower-1.webp" alt="Create your own custom shower cubicle, green post" draggable="false">
+            <img class="zoomable" src="assets/img/case/concept/shower-2.webp" alt="Custom shower cubicle, dark grey post" draggable="false">
+          </div>
+          <button class="cara__arr prev" aria-label="Previous slide">‹</button>
+          <button class="cara__arr next" aria-label="Next slide">›</button>
+          <span class="cara__count">1/2</span>
+        </div>
+        <footer class="cara__foot"><span>♡ 💬 ➤</span><span class="cara__dots"></span><span>🔖</span></footer>
+      </article>
+    </div>
+  </div>
+
+  <!-- posters & single posts: The Concept Store + ROOTS, with a filter -->
+  <div class="sub">
+    <h3 class="sub__title">Posters &amp; Posts <small>The Concept Store · ROOTS · tap any design to view it large</small></h3>
+    <div class="pg__filter way" role="group" aria-label="Filter by brand">
+      <button class="way__btn on" data-f="all">All</button>
+      <button class="way__btn" data-f="concept">The Concept Store</button>
+      <button class="way__btn" data-f="roots">ROOTS</button>
+      <button class="case-btn sm" data-case="concept">Concept Store case study <span>↗</span></button>
+      <button class="case-btn sm" data-case="roots">ROOTS case study <span>↗</span></button>
+    </div>
+    <div class="pg" id="pg" data-gal>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:0"><img class="zoomable" src="assets/img/case/concept/fully-booked.webp" alt="Fully booked: workshop notice" loading="lazy" decoding="async"><figcaption>Fully booked: workshop notice</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:1"><img class="zoomable" src="assets/img/case/concept/interiors.webp" alt="Transform your interiors" loading="lazy" decoding="async"><figcaption>Transform your interiors</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="roots" style="--i:2"><img class="zoomable" src="assets/img/case/roots/poster-1.webp" alt="ROOTS: summer is here, 4 flavours" loading="lazy" decoding="async"><figcaption>ROOTS: summer is here, 4 flavours</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:3"><img class="zoomable" src="assets/img/case/concept/gas-hob.webp" alt="4-burner glass top cooker hob offer" loading="lazy" decoding="async"><figcaption>4-burner glass top cooker hob offer</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="roots" style="--i:0"><img class="zoomable" src="assets/img/case/roots/poster-2.webp" alt="ROOTS: it's fruit madness" loading="lazy" decoding="async"><figcaption>ROOTS: it's fruit madness</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:1"><img class="zoomable" src="assets/img/case/concept/tv-unit.webp" alt="Floating TV wall unit offer" loading="lazy" decoding="async"><figcaption>Floating TV wall unit offer</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:2"><img class="zoomable" src="assets/img/case/concept/ps-panels.webp" alt="PS wall panels, wholesale price" loading="lazy" decoding="async"><figcaption>PS wall panels, wholesale price</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="roots" style="--i:3"><img class="zoomable" src="assets/img/case/roots/poster-3.webp" alt="ROOTS watermelon fresh juice" loading="lazy" decoding="async"><figcaption>ROOTS watermelon fresh juice</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:0"><img class="zoomable" src="assets/img/case/concept/sink.webp" alt="Stainless steel double bowl sink" loading="lazy" decoding="async"><figcaption>Stainless steel double bowl sink</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:1"><img class="zoomable" src="assets/img/case/concept/ladder.webp" alt="Multi-purpose ladder" loading="lazy" decoding="async"><figcaption>Multi-purpose ladder</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="roots" style="--i:2"><img class="zoomable" src="assets/img/case/roots/poster-4.webp" alt="ROOTS mango fresh juice" loading="lazy" decoding="async"><figcaption>ROOTS mango fresh juice</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:3"><img class="zoomable" src="assets/img/case/concept/pegboard.webp" alt="Pegboard organiser" loading="lazy" decoding="async"><figcaption>Pegboard organiser</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:0"><img class="zoomable" src="assets/img/case/concept/pantry.webp" alt="Aluminium pantry cupboard" loading="lazy" decoding="async"><figcaption>Aluminium pantry cupboard</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="roots" style="--i:1"><img class="zoomable" src="assets/img/case/roots/poster-6.webp" alt="ROOTS: summer is here, sweet orange" loading="lazy" decoding="async"><figcaption>ROOTS: summer is here, sweet orange</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:2"><img class="zoomable" src="assets/img/case/concept/step-ladder.webp" alt="Step ladder" loading="lazy" decoding="async"><figcaption>Step ladder</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:3"><img class="zoomable" src="assets/img/case/concept/handles.webp" alt="Pantry and closet handles" loading="lazy" decoding="async"><figcaption>Pantry and closet handles</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="concept" style="--i:0"><img class="zoomable" src="assets/img/case/concept/sofa-leg.webp" alt="Gold sofa leg" loading="lazy" decoding="async"><figcaption>Gold sofa leg</figcaption></figure>
+      <figure class="pg__item reveal" data-brand="roots" style="--i:1"><img class="zoomable" src="assets/img/case/roots/poster-5.webp" alt="ROOTS soursop and king coconut" loading="lazy" decoding="async"><figcaption>ROOTS soursop and king coconut</figcaption></figure>
+    </div>
+  </div>
+
+  <!-- instagram posts -->
+  <div class="sub">
+    <h3 class="sub__title">Instagram Post <small>Roots · AGC · Al Brost</small></h3>
+    <div class="ig" id="ig" data-mode="mobile">
+      <div class="ig__side reveal">
+        <p class="label">Interactive mockup</p>
+        <h4 class="ig__title">Tap the phone to <span class="script y">open it</span></h4>
+        <p>Three client feeds as a follower sees them. Pick an account, tap the Instagram icon: the app opens, the profile loads and the posts drop into the grid. Switch to the desktop version to see the same feed on instagram.com. Tap any post to view it large.</p>
+        <div class="way ig__toggle" role="group" aria-label="Device">
+          <button class="way__btn on" data-mode="mobile">📱 Mobile app</button>
+          <button class="way__btn" data-mode="desktop">🖥 Desktop version</button>
+        </div>
+        <p class="label" style="margin-top:22px">Account</p>
+        <div class="way ig__acc" role="group" aria-label="Instagram account">
+          <button class="way__btn on" data-acc="roots">Roots</button>
+          <button class="way__btn" data-acc="agc">AGC</button>
+          <button class="way__btn" data-acc="albrost">Al Brost</button>
+        </div>
+        <button class="ig__replay" id="igReplay">↺ Replay</button>
+      </div>
+
+      <div class="ig__stage reveal">
+        <!-- ===== flagship phone mockup (no brand marks) ===== -->
+        <div class="phone" id="phone">
+          <div class="phone__shadow"></div>
+          <!-- the body is a real 3D object: glass front, glass back with cameras,
+               and a metal band (built in script.js) that gives it thickness -->
+          <div class="phone__body" id="phoneBody">
+          <div class="phone__rear"><div class="phone__cam"><i></i><i></i><i></i><b></b><s></s><u></u></div></div>
+          <div class="phone__face">
+          <div class="phone__screen">
+            <div class="phone__island"></div>
+            <div class="phone__status"><b>9:41</b><span class="phone__icons"><svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="15" height="11" viewBox="0 0 15 11" fill="#fff"><path d="M7.5 2.2c2.2 0 4.2.9 5.7 2.3l1.2-1.2A9.7 9.7 0 0 0 7.5.5 9.7 9.7 0 0 0 .6 3.3l1.2 1.2a8 8 0 0 1 5.7-2.3Zm0 3.4c1.3 0 2.5.5 3.4 1.3l1.2-1.2a6.6 6.6 0 0 0-9.2 0l1.2 1.2c.9-.8 2.1-1.3 3.4-1.3Zm0 3.3c.5 0 .9.2 1.2.5L7.5 10.6 6.3 9.4c.3-.3.7-.5 1.2-.5Z"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><path d="M23 4v4a2 2 0 0 0 0-4Z" fill="#fff" fill-opacity=".45"/></svg></span></div>
+
+            <!-- home screen -->
+            <div class="home" id="home">
+              <div class="home__grid">
+                <i style="--c:#34c759">💬</i><i style="--c:#ff3b30">📅</i><i style="--c:#ffcc00">🗒</i><i style="--c:#5856d6">🎧</i>
+                <i style="--c:#ff9500">📷</i><i style="--c:#0a84ff">✉️</i><i style="--c:#8e8e93">⚙️</i><i style="--c:#1c1c1e">🧭</i>
+                <button class="home__ig" id="igIcon" aria-label="Open Instagram"><span class="ig-glyph"></span><em>Instagram</em></button>
+                <i style="--c:#30b0c7">🗺</i><i style="--c:#ff2d55">🎵</i><i style="--c:#64d2ff">☁️</i>
+              </div>
+              <div class="home__tap">Tap to open</div>
+              <div class="home__dock"><i style="--c:#34c759">📞</i><i style="--c:#0a84ff">🧭</i><i style="--c:#34c759">💬</i><i style="--c:#ff2d55">🎵</i></div>
+            </div>
+
+            <!-- splash -->
+            <div class="splash"><span class="ig-glyph big"></span></div>
+
+            <!-- profile (filled from the PROFILES list in script.js) -->
+            <div class="prof" id="prof">
+              <div class="prof__bar"><span>‹</span><b data-f="handle"></b><span>⋯</span></div>
+              <div class="prof__head">
+                <img class="prof__av" data-f="avatar" alt="">
+                <div class="prof__nums" data-f="nums"></div>
+              </div>
+              <p class="prof__bio" data-f="bio"></p>
+              <div class="prof__btns"><span class="f">Follow</span><span>Message</span></div>
+              <div class="prof__tabs"><span class="on">▦</span><span>▶</span><span>☺</span></div>
+              <div class="prof__grid" data-f="grid"></div>
+            </div>
+          </div>
+          <i class="phone__glare"></i>
+          </div>
+          </div>
+        </div>
+
+        <!-- ===== Desktop browser ===== -->
+        <div class="browser" aria-label="Instagram desktop version mockup">
+          <div class="browser__bar"><i></i><i></i><i></i><span data-f="url"></span></div>
+          <div class="browser__body" id="bprof">
+            <div class="bprof">
+              <img class="bprof__av" data-f="avatar" alt="">
+              <div>
+                <p class="bprof__name"><b data-f="handle"></b><span class="f">Follow</span><span>Message</span></p>
+                <p class="bprof__nums" data-f="nums"></p>
+                <p class="bprof__bio" data-f="bio"></p>
+              </div>
+            </div>
+            <div class="bprof__grid" data-f="grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 EVENT PRODUCTION ============ -->
+<section class="event section" id="event">
+  <header class="chapter">
+    <span class="chapter__no">06</span>
+    <h2 class="chapter__title sel"><span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span>EVENT PRODUCTION &amp; <span class="script y">Creative Direction</span></h2>
+  </header>
+
+  <div class="case">
+    <div class="case__intro">
+      <img class="case__poster zoomable reveal" src="assets/img/work/vivid-poster.webp" alt="VIVID VISION 2025, An Executives' Night poster" loading="lazy">
+      <div class="reveal">
+        <p class="label">Case study · Asian Group · 2025</p>
+        <h3 class="case__name">VIVID VISION 2025</h3>
+        <p>One of the biggest annual corporate events organized by the <strong>Asian Group</strong>, and its grand comeback after four years following COVID-19. The entire creative production and visual execution was entrusted to me: branding, promotional materials, motion graphics and large-scale employee visual production.</p>
+        <p class="case__role"><b>My role:</b> Creative Designer · Videographer · Motion Graphics Editor · Event Visual Producer</p>
+        <ul class="chips">
+          <li>Logo Creation</li><li>Invitation Design</li><li>Event Poster</li><li>Logo Animation</li><li>Promotional Visuals</li><li>Green Screen Production</li><li>Motion Graphics</li><li>Event Screen Visuals</li><li>Final Event Video</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ===== the whole project as a 35-second animated story ===== -->
+    <div class="story reveal" id="story" aria-label="VIVID VISION project story">
+      <p class="story__kicker">▶ Watch the story · 7 scenes · 35 seconds</p>
+      <div class="story__stage" id="storyStage">
+        <div class="story__bars"></div>
+        <div class="story__scenes">
+          <figure class="scene" data-stat="1" data-unit="Client · full trust">
+            <img src="assets/img/work/vivid-start.webp" alt="" loading="lazy">
+            <figcaption><em>01 · The brief</em><h4>It all started with trust</h4><p>Asian Group handed me the full creative production of their biggest night, the first one back after 4 years of COVID.</p></figcaption>
+          </figure>
+          <figure class="scene" data-stat="500" data-unit="+ employees to film, secretly">
+            <img src="assets/img/work/vivid-challenge.webp" alt="" loading="lazy">
+            <figcaption><em>02 · The challenge</em><h4>500 people. Zero leaks.</h4><p>Every employee had to be filmed on green screen for surprise promotions and awards, without anyone finding out.</p></figcaption>
+          </figure>
+          <figure class="scene" data-stat="3" data-unit="days of non-stop shooting">
+            <img src="assets/img/work/vivid-3days.webp" alt="" loading="lazy">
+            <figcaption><em>03 · The plan</em><h4>3 days, many branches</h4><p>A detailed shoot plan, two co-workers and a portable green-screen studio moving from branch to branch.</p></figcaption>
+          </figure>
+          <figure class="scene" data-stat="500" data-unit="+ faces, one visual story">
+            <img src="assets/img/work/vivid-500.webp" alt="" loading="lazy">
+            <figcaption><em>04 · The footage</em><h4>One company, one frame</h4><p>Warehouse, woodwork and office teams, all cut out, animated and brought together on screen.</p></figcaption>
+          </figure>
+          <figure class="scene" data-stat="10" data-unit="days &amp; nights of editing">
+            <img src="assets/img/work/vivid-10days.webp" alt="" loading="lazy">
+            <figcaption><em>05 · The edit</em><h4>Motion, VFX, colour, sound</h4><p>Editing, motion graphics, visual effects, colour grading and sound design, all running in parallel to hit the deadline.</p></figcaption>
+          </figure>
+          <figure class="scene" data-stat="1" data-unit="grand night in Colombo">
+            <img src="assets/img/work/vivid-grand.webp" alt="" loading="lazy">
+            <figcaption><em>06 · The night</em><h4>Lights up at Ramada Colombo</h4><p>Business leaders, executives and guests watched every visual come alive on the big screens.</p></figcaption>
+          </figure>
+          <figure class="scene" data-stat="100" data-unit="% secrets kept · happy client">
+            <img src="assets/img/work/vivid-mission.webp" alt="" loading="lazy">
+            <figcaption><em>07 · The result</em><h4>Mission accomplished</h4><p>Every surprise landed, nothing leaked, and the client got the comeback event they dreamed of.</p></figcaption>
+          </figure>
+        </div>
+        <div class="story__stat"><b>0</b><small></small></div>
+        <button class="story__tap prev" aria-label="Previous scene"></button>
+        <button class="story__tap next" aria-label="Next scene"></button>
+        <button class="story__play" aria-label="Pause story">❚❚</button>
+      </div>
+    </div>
+
+    <div class="case__nums reveal">
+      <div><b data-count="500">0</b><span>+</span><small>Employees filmed &amp; animated</small></div>
+      <div><b data-count="10">0</b><small>Days of day &amp; night work</small></div>
+      <div><b data-count="3">0</b><small>Days of non-stop shooting</small></div>
+      <div><b data-count="4">0</b><small>Years: the post-COVID comeback</small></div>
+    </div>
+
+    <!-- story steps: text + visual -->
+    <article class="step reveal">
+      <img class="zoomable" src="assets/img/work/vivid-challenge.webp" alt="Illustration: the biggest challenge, planning a confidential shoot" loading="lazy">
+      <div>
+        <h4>The biggest challenge</h4>
+        <p>Filming and animating <strong>500+ employees</strong> on a green-screen setup, in total secrecy. The event revealed promotions, surprise announcements and recognition segments, so nothing could leak.</p>
+        <ul class="ticks"><li>Shoots across multiple branches</li><li>Warehouse and woodworking unit staff</li><li>Different working schedules</li><li>A limited timeline</li></ul>
+      </div>
+    </article>
+    <article class="step rev reveal">
+      <img class="zoomable" src="assets/img/work/vivid-3days.webp" alt="Illustration: three days of non-stop green-screen production" loading="lazy">
+      <div>
+        <h4>How I executed it</h4>
+        <ul class="ticks"><li>Wrote a detailed production plan</li><li>3 days of intensive shooting</li><li>Worked closely with two co-workers</li><li>Ran editing and animation workflows at the same time</li></ul>
+      </div>
+    </article>
+    <article class="step reveal">
+      <img class="zoomable" src="assets/img/work/vivid-grand.webp" alt="Illustration: the grand event at Ramada by Wyndham Colombo" loading="lazy">
+      <div>
+        <h4>The grand event</h4>
+        <p>Held at <strong>Ramada by Wyndham Colombo</strong> before prominent businessmen, corporate executives, political figures and invited guests. I worked day and night for nearly <strong>10 consecutive days</strong> to finish all visuals before the deadline.</p>
+      </div>
+    </article>
+
+    <div class="case__gallery">
+      <img class="zoomable reveal" src="assets/img/work/vivid-start.webp" alt="Illustration: it all started with a trust" loading="lazy">
+      <img class="zoomable reveal" src="assets/img/work/vivid-10days.webp" alt="Illustration: 10 days of day and night work" loading="lazy">
+      <img class="zoomable reveal" src="assets/img/work/vivid-500.webp" alt="Illustration: 500+ employees, one visual story" loading="lazy">
+      <img class="zoomable reveal" src="assets/img/work/vivid-mission.webp" alt="Illustration: mission accomplished" loading="lazy">
+    </div>
+    <p class="note">Story illustrations created with ChatGPT.</p>
+
+    <div class="case__end">
+      <div class="reveal">
+        <h4>Key achievements</h4>
+        <ul class="ticks">
+          <li>Managed a large-scale confidential media production</li>
+          <li>Produced visual content for one of the company's most important annual events</li>
+          <li>Coordinated and edited footage of 500+ employees</li>
+          <li>Delivered complete event branding and motion graphics under tight deadlines</li>
+          <li>Showed leadership, planning and creative direction under pressure</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h4>Skills demonstrated</h4>
+        <ul class="chips">
+          <li>Creative Direction</li><li>Branding &amp; Identity</li><li>Motion Graphics</li><li>Event Videography</li><li>Green Screen Production</li><li>Team Coordination</li><li>Large-Scale Media Management</li><li>Corporate Event Production</li><li>Deadline Management</li><li>After Effects</li><li>Premiere Pro</li><li>Photoshop &amp; Illustrator</li>
+        </ul>
+      </div>
+    </div>
+    <blockquote class="quote reveal">Behind every powerful event is a team that works in silence and delivers with passion. <span>This is more than a project. This is my journey.</span></blockquote>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact section" id="contact">
+  <p class="label">Open to full-time &amp; freelance · Doha, Qatar</p>
+  <a class="contact__big magnetic" href="https://wa.me/97471478452" target="_blank" rel="noopener" data-cursor="Say hi">LET'S <span class="script y">Connect</span></a>
+  <ul class="contact__links">
+    <li><a href="https://wa.me/97471478452" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.2 1.3z"/></svg>WhatsApp</a></li>
+    <li><a href="https://www.linkedin.com/in/mohamed-rimas-4ab556410/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn</a></li>
+    <li><a href="https://www.instagram.com/_mohamed_rimas_/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3.1 0-4.1.1C4 2.3 2.3 4 2.1 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.9 1.9 5.6 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.9-.2 5.6-1.9 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1C21.7 4 20 2.3 16.1 2.1 15.1 2 14.7 2 12 2z"/></svg>Instagram</a></li>
+    <li><a href="https://www.facebook.com/mohamed.rimas.108" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2c-.3 0-1.3-.2-2.5-.2C12 2 10.5 3.5 10.5 6.2v2.3H8V12h2.5v10H14V12h2.7l.4-3.5z"/></svg>Facebook</a></li>
+  </ul>
+  <p class="contact__phone">WhatsApp: <a href="https://wa.me/97471478452" target="_blank" rel="noopener">+974 7147 8452</a></p>
+  <!-- thank-you ending: the signature writes itself on reveal and on hover -->
+  <div class="thanks" id="thanks">
+    <p class="thanks__small">You made it to the end</p>
+    <h3 class="thanks__title">Thank you <span class="script y">for visiting</span></h3>
+    <p class="thanks__line">Every pixel here was made with care. Let's make your next one together.</p>
+    <span class="thanks__sig"><span class="sig script">Mohamed Rimas</span><i class="sig__pen"></i></span>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 Mohamed Rimas</span>
+  <span>Designed with passion in Doha</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<!-- brand case study (filled from the CASES data in script.js) -->
+<div class="study" id="study" role="dialog" aria-modal="true" aria-label="Brand case study" hidden>
+  <div class="study__panel" id="studyPanel"></div>
+  <button class="study__close" id="studyClose" aria-label="Close case study">×</button>
+</div>
+
+<!-- floating Hire me: stays the same size and place, even when the page is zoomed -->
+<div class="hire" id="hire">
+  <div class="hire__card" id="hireCard" role="dialog" aria-label="Hire Mohamed Rimas">
+    <p class="hire__hi">Let's work together <span class="script y">Rimas</span></p>
+    <p class="hire__q">What do you need?</p>
+    <div class="hire__chips" id="hireChips">
+      <button class="on">Branding</button><button>Logo design</button><button>Social media</button><button>Motion graphics</button><button>Video editing</button><button>Full-time role</button>
+    </div>
+    <a class="hire__go" id="hireMail" href="#">✉ Write the email</a>
+    <a class="hire__alt" id="hireGmail" href="#" target="_blank" rel="noopener">Open in Gmail</a>
+    <a class="hire__alt" href="https://wa.me/97471478452" target="_blank" rel="noopener">WhatsApp instead</a>
+  </div>
+  <button class="hire__btn" id="hireBtn" aria-expanded="false" aria-controls="hireCard"><i></i><span>Hire me</span></button>
+</div>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lightbox__close" id="lbClose" aria-label="Close">×</button>
+  <img id="lbImg" alt="">
+  <button class="lightbox__nav prev" id="lbPrev" aria-label="Previous image">‹</button>
+  <button class="lightbox__nav next" id="lbNext" aria-label="Next image">›</button>
+  <p class="lightbox__cap" id="lbCap"></p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<!-- CV client file: profile, review, then the full CV / cover letter -->
+<div class="cvx" id="cvx" hidden role="dialog" aria-modal="true" aria-label="Client file"><div class="cvx__panel" id="cvxPanel"></div></div>
+<!-- camera aperture: closes and opens again when a photo journey starts -->
+<svg class="iris" id="iris" aria-hidden="true"><defs><mask id="irisMask"><rect width="100%" height="100%" fill="#fff"/><polygon id="irisHole" fill="#000"/></mask></defs><rect width="100%" height="100%" fill="#05080f" mask="url(#irisMask)"/><g id="irisBlades" stroke="rgba(255,255,255,.08)" stroke-width="1.5" fill="none"></g></svg>
+<div class="flash" id="flash" aria-hidden="true"></div>
+
+<script src="script.js" defer></script>
+<script type="module" src="hero3d.js"></script>
+</body>
+</html>
